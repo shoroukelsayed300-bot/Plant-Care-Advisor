@@ -1,0 +1,131 @@
+@prefix : <http://www.semanticweb.org/plantcare/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://www.semanticweb.org/plantcare/ontology> a owl:Ontology ;
+    rdfs:label "Plant Care Advisor Ontology" ;
+    rdfs:comment "A small knowledge-based plant care model for demonstrating OWL classification and reasoning in Protégé." .
+
+### Classes
+:Plant a owl:Class .
+:IndoorPlant a owl:Class ; rdfs:subClassOf :Plant .
+:OutdoorPlant a owl:Class ; rdfs:subClassOf :Plant .
+:SnakePlant a owl:Class ; rdfs:subClassOf :IndoorPlant .
+:AloeVera a owl:Class ; rdfs:subClassOf :IndoorPlant .
+:PeaceLily a owl:Class ; rdfs:subClassOf :IndoorPlant .
+:Rose a owl:Class ; rdfs:subClassOf :OutdoorPlant .
+:Cactus a owl:Class ; rdfs:subClassOf :OutdoorPlant .
+
+:WaterRequirement a owl:Class .
+:LowWater a owl:Class ; rdfs:subClassOf :WaterRequirement .
+:ModerateWater a owl:Class ; rdfs:subClassOf :WaterRequirement .
+:HighWater a owl:Class ; rdfs:subClassOf :WaterRequirement .
+
+:SunlightRequirement a owl:Class .
+:LowLight a owl:Class ; rdfs:subClassOf :SunlightRequirement .
+:IndirectLight a owl:Class ; rdfs:subClassOf :SunlightRequirement .
+:DirectLight a owl:Class ; rdfs:subClassOf :SunlightRequirement .
+
+:SoilType a owl:Class .
+:WellDrainedSoil a owl:Class ; rdfs:subClassOf :SoilType .
+:MoistSoil a owl:Class ; rdfs:subClassOf :SoilType .
+
+### Object properties
+:hasWaterRequirement a owl:ObjectProperty ;
+    rdfs:domain :Plant ; rdfs:range :WaterRequirement .
+:hasSunlightRequirement a owl:ObjectProperty ;
+    rdfs:domain :Plant ; rdfs:range :SunlightRequirement .
+:growsIn a owl:ObjectProperty ;
+    rdfs:domain :Plant ; rdfs:range :SoilType .
+
+### Data properties
+:wateringIntervalDays a owl:DatatypeProperty ;
+    rdfs:domain :Plant ; rdfs:range xsd:integer .
+:scientificName a owl:DatatypeProperty ;
+    rdfs:domain :Plant ; rdfs:range xsd:string .
+:careNote a owl:DatatypeProperty ;
+    rdfs:domain :Plant ; rdfs:range xsd:string .
+
+### Defined classes for reasoner inference
+:LowWaterPlant a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( :Plant [ a owl:Restriction ;
+            owl:onProperty :hasWaterRequirement ; owl:someValuesFrom :LowWater ] ) ] .
+:ModerateWaterPlant a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( :Plant [ a owl:Restriction ;
+            owl:onProperty :hasWaterRequirement ; owl:someValuesFrom :ModerateWater ] ) ] .
+:HighWaterPlant a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( :Plant [ a owl:Restriction ;
+            owl:onProperty :hasWaterRequirement ; owl:someValuesFrom :HighWater ] ) ] .
+:IndirectSunlightPlant a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( :Plant [ a owl:Restriction ;
+            owl:onProperty :hasSunlightRequirement ; owl:someValuesFrom :IndirectLight ] ) ] .
+:DirectSunlightPlant a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( :Plant [ a owl:Restriction ;
+            owl:onProperty :hasSunlightRequirement ; owl:someValuesFrom :DirectLight ] ) ] .
+:WellDrainedSoilPlant a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( :Plant [ a owl:Restriction ;
+            owl:onProperty :growsIn ; owl:someValuesFrom :WellDrainedSoil ] ) ] .
+:MoistSoilPlant a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( :Plant [ a owl:Restriction ;
+            owl:onProperty :growsIn ; owl:someValuesFrom :MoistSoil ] ) ] .
+
+### Requirement individuals
+:LowWater1 a :LowWater .
+:ModerateWater1 a :ModerateWater .
+:HighWater1 a :HighWater .
+:LowLight1 a :LowLight .
+:IndirectLight1 a :IndirectLight .
+:DirectLight1 a :DirectLight .
+:WellDrainedSoil1 a :WellDrainedSoil .
+:MoistSoil1 a :MoistSoil .
+
+### Plant individuals
+:SnakePlant1 a :SnakePlant ;
+    :hasWaterRequirement :LowWater1 ;
+    :hasSunlightRequirement :IndirectLight1 ;
+    :growsIn :WellDrainedSoil1 ;
+    :wateringIntervalDays "7"^^xsd:integer ;
+    :scientificName "Dracaena trifasciata" ;
+    :careNote "Allow the soil to dry between waterings; avoid overwatering." .
+
+:AloeVera1 a :AloeVera ;
+    :hasWaterRequirement :LowWater1 ;
+    :hasSunlightRequirement :DirectLight1 ;
+    :growsIn :WellDrainedSoil1 ;
+    :wateringIntervalDays "14"^^xsd:integer ;
+    :scientificName "Aloe vera" ;
+    :careNote "Use a gritty, well-draining mix and water sparingly." .
+
+:PeaceLily1 a :PeaceLily ;
+    :hasWaterRequirement :HighWater1 ;
+    :hasSunlightRequirement :IndirectLight1 ;
+    :growsIn :MoistSoil1 ;
+    :wateringIntervalDays "4"^^xsd:integer ;
+    :scientificName "Spathiphyllum wallisii" ;
+    :careNote "Keep the soil lightly moist; protect from harsh direct sun." .
+
+:Rose1 a :Rose ;
+    :hasWaterRequirement :ModerateWater1 ;
+    :hasSunlightRequirement :DirectLight1 ;
+    :growsIn :WellDrainedSoil1 ;
+    :wateringIntervalDays "5"^^xsd:integer ;
+    :scientificName "Rosa" ;
+    :careNote "Provide bright direct sunlight and well-drained soil." .
+
+:Cactus1 a :Cactus ;
+    :hasWaterRequirement :LowWater1 ;
+    :hasSunlightRequirement :DirectLight1 ;
+    :growsIn :WellDrainedSoil1 ;
+    :wateringIntervalDays "14"^^xsd:integer ;
+    :scientificName "Cactaceae" ;
+    :careNote "Water only after the growing medium has dried." .
